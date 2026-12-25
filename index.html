@@ -160,10 +160,33 @@ let file=decodeURIComponent(new URL(href,'https://reader.invalid/'+path).pathnam
 if(!files.has(file))continue
 let doc=await xml(file),body=doc.querySelector('body');if(!body)continue
 body.querySelectorAll('style,script').forEach(e=>e.remove())
-let title=body.querySelector('h1,h2,h3')?.textContent.trim()||doc.querySelector('title')?.textContent.trim()||'Section '+(b.length+1)
-if(body.firstElementChild?.matches('h1,h2,h3'))body.firstElementChild.remove()
-body.querySelectorAll('p,div,li,br,h1,h2,h3,h4,tr,section').forEach(e=>e.append('\n\n'))
-b.push(...split(body.textContent.replace(/[ \t]+/g,' ').replace(/\n\s*\n/g,'\n\n'),title))}
+// Source wrapping in XHTML is whitespace. Keep explicit breaks and preformatted text.
+const heading=body.querySelector('h1,h2,h3')
+let title=doc.querySelector('title')?.textContent.trim()||'Section '+(b.length+1)
+if(heading){
+ const label=heading.cloneNode(true)
+ label.querySelectorAll('br').forEach(el=>el.replaceWith(' '))
+ title=label.textContent.replace(/\s+/g,' ').trim()||title
+ const before=doc.createRange()
+ before.selectNodeContents(body)
+ before.setEndBefore(heading)
+ if(!before.toString().trim())heading.remove()
+}
+let text=''
+function walk(node){
+ if(node.nodeType===3||node.nodeType===4){text+=node.data.replace(/[ \t\r\n\f]+/g,' ');return}
+ if(node.nodeType!==1)return
+ const tag=node.localName
+ if(tag==='br'){text+='\n';return}
+ const block=/^(p|div|li|h[1-6]|tr|section|article|blockquote|pre|figcaption|aside|header|footer|ul|ol)$/.test(tag)
+ if(block)text+='\n\n'
+ if(tag==='pre')text+=node.textContent
+ else for(const child of node.childNodes)walk(child)
+ if(block)text+='\n\n'
+ if(tag==='td'||tag==='th')text+=' '
+}
+walk(body)
+b.push(...split(text.replace(/ *\n(?: *\n)+/g,'\n\n').replace(/ +\n/g,'\n'),title))}
 return [b,pkg.querySelector('metadata title')?.textContent||f.name]}
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';$('error').textContent='Opening…'
 try{if(f.size>150000000)throw Error();if(/\.epub$/i.test(f.name))load(...await epub(f));else if(/\.txt$/i.test(f.name))load(split(await f.text(),f.name),'Text file');else throw Error()}
