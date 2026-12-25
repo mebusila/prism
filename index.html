@@ -1,0 +1,171 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"><title>Prism · Colour reader</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#242d2b;font:15px system-ui}header,nav,.row,footer,.brand{display:flex;align-items:center;gap:8px}header{padding:14px 5%;border-bottom:1px solid #dedcd3;position:sticky;top:0;background:#f8f6effa;z-index:2}.brand{font:bold 30px Georgia;letter-spacing:-1px;margin-right:auto}button,select,input,textarea{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer;background:transparent;border:1px solid #dcdad1;border-radius:10px;padding:10px 13px;font-size:14px;font-weight:550}button:hover,select:hover{background:#e8e7df}.primary,.primary:hover{color:white;background:#22574f}main{display:grid;grid-template-columns:minmax(0,680px) 310px;justify-content:center;gap:6vw;padding:46px 5%}article{min-width:0}dialog{background:#fffef9;padding:22px;border:1px solid #dedcd4;border-radius:19px;box-shadow:0 6px 25px #342c1a06}h1,h2{font:normal 42px Georgia;margin:12px 0;letter-spacing:-1px;overflow-wrap:anywhere}h2{font-size:25px;margin:0 auto 0 0}small,#hint,#note{color:#626b65;font-size:13px;line-height:1.55}.over{letter-spacing:2px;text-transform:uppercase;font:bold 11px system-ui;color:#52706a}#art{width:100%;margin:12px 0 0}#page{font:22px/1.76 Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap}p{margin:1em 0}nav{background:#f1efe8;border-radius:10px;padding:4px;gap:0;margin:20px 0 12px}nav button{flex:1;padding:9px 3px;border:0;font-size:13px}nav .active{background:white;box-shadow:0 1px 5px #0001;color:#20564b}#rules>div{border-bottom:1px solid #edece5;padding:7px 0}input[type=color]{appearance:none;background:none;border:0;width:33px;height:34px;padding:2px;cursor:pointer;flex:none}input::-webkit-color-swatch{border:0;border-radius:50%}input[type=text],textarea{border:1px solid #dddcd3;background:transparent;border-radius:7px;padding:8px;width:100%}#rules input[type=text]{border-color:transparent;font:19px Georgia}#rules input:focus,#rules input:hover{border-color:#ccc}#rules button{border:0;color:#747872;font-size:18px;padding:5px 9px}#add{width:100%;margin:13px 0}#presets{width:100%;margin-bottom:6px}label{cursor:pointer}input[type=checkbox]{accent-color:#22574f;width:20px;height:20px}footer{border-top:1px solid #dad8d1;padding:18px 0}#jump{flex:1}button:disabled{opacity:.35}dialog{width:min(440px,93vw);color:inherit}dialog::backdrop{background:#17242066}textarea{height:170px;margin:14px 0}#error{color:#ad3625}#line{position:absolute;bottom:-1px;left:0;height:2px;background:#368776}#note{margin-top:15px}#open{display:flex;align-items:center;gap:7px}
+@media(max-width:850px){main{display:block;max-width:720px;margin:auto;padding-top:26px}header{padding:12px 3%;gap:4px}header button{padding:9px}.brand{font-size:24px;gap:4px}.brand svg{width:28px}h1{font-size:34px}#open svg{display:none}}
+@media(max-width:380px){.brand svg{display:none}header button{padding:8px 6px}}
+
+
+#about{width:min(580px,94vw);line-height:1.55;max-height:88dvh}
+#about a{color:#22574f;text-underline-offset:3px}
+#about h3{margin:18px 0 4px;font:22px Georgia}
+#about p{margin:8px 0 12px}
+#about section{border-top:1px solid #dedcd3;margin-top:18px}
+#about .row{position:sticky;top:-22px;background:#fffef9;padding:12px 0;z-index:1}
+#rules.dense{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px}
+#rules.dense>div{border:1px solid #ece8de;border-radius:8px;gap:0;min-width:0;padding:1px}
+#rules.dense input[type=text]{padding:1px;text-align:center;font-size:17px}
+#rules.dense button{padding:4px;color:#686e68;font-size:15px}
+#rules.dense input[type=color]{width:30px}
+#rules.dense input[type=color]::-webkit-color-swatch-wrapper{padding:4px 1px}
+@media(max-width:355px){#rules.dense{grid-template-columns:repeat(2,1fr)}}
+
+main{display:block;width:90%;max-width:680px;margin:auto;padding-inline:0}
+#science{color:#22574f;text-underline-offset:4px;padding:9px;margin-right:10px;font-weight:550;font-size:14px}
+#mobile i{display:inline-block;width:13px;height:13px;border-radius:50%;background:conic-gradient(#bd4642,#e3a32a,#318366,#356fb2,#92468b,#bd4642);margin-right:7px;vertical-align:-1px}
+#panel{padding:0;width:min(480px,95vw);max-height:90dvh;overflow:hidden}
+#panel[open]{display:flex;flex-direction:column}
+.cap,.actions{padding:14px 22px;flex-shrink:0}
+.cap{border-bottom:1px solid #ebe8de}
+.dialog-close{font:26px/1 system-ui;padding:4px 9px;border:none}
+#inside{overflow:auto;padding:16px 22px;overscroll-behavior:contain}
+#presets{margin:16px 0 8px}
+.actions{justify-content:flex-end;border-top:1px solid #ebe8de}
+#apply{min-width:105px}#cancel{border:none}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:540px){#science{padding:6px;margin:0;font-size:13px}#mobile i{display:none}header button{padding:10px 6px;font-size:13px}.cap,.actions,#inside{padding:12px 14px}#inside nav button{font-size:12px}}
+@media(max-width:410px){.brand svg{display:none}.brand{font-size:21px}header{padding-inline:2%}}
+@media(max-width:355px){header{flex-wrap:wrap}.brand{width:calc(100% - 65px)}#mobile{margin-left:auto}}
+#dialog{width:min(520px,93vw)}
+</style>
+<header><div class=brand><svg width="37" height="34" viewBox="0 0 40 36" fill="none" stroke-width="4" stroke-linecap="round"><path stroke="#b74538" d="M3 5Q12 4 19 10"/><path stroke="#b47b21" d="M3 14Q12 13 19 19"/><path stroke="#26776c" d="M3 23Q12 22 19 28L19 10Q27 4 36 5V23Q27 22 19 28"/></svg>Prism</div><a id=science href="#about" aria-haspopup="dialog">About</a><button id=sm aria-label="Smaller type">A−</button><button id=lg aria-label="Larger type">A+</button><button id=mobile aria-haspopup="dialog"><i></i>Colours</button><button id=open class=primary><svg width="17" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4Q6 3 10 5Q14 3 18 4V17Q14 16 10 18Q6 16 2 17ZM10 5V18"/></svg>Open book</button><div id=line></div></header>
+<main><article><div class=over id=kicker></div><h1 id=title></h1>
+<svg id=art viewBox="0 0 720 137" role=img aria-label="An orange sun over layered green mountains and a radio telescope"><defs><pattern id=h width="5" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L5 0" stroke="#f8f6ef" stroke-width=".8"/></pattern></defs>
+<circle cx="488" cy="59" r="44" fill="#dc7c50"/><path d="M0 94L94 55 158 71 242 31 353 77 395 58 509 89 616 39 720 75V136H0" fill="#ced7ca"/><path d="M0 90L78 69 144 87 224 54 310 94 409 79 516 110 643 62 720 70V136H0" fill="#80a298"/><path d="M0 90L78 69 144 87 224 54 310 94 409 79 516 110 643 62 720 70V136H0" fill="url(#h)"/><path d="M0 96Q104 77 285 117T720 79V137H0" fill="#37665e"/><g stroke="#223f3d" stroke-width="3" fill="none"><path d="M113 100L136 57 155 100ZM136 57V98M92 13L153 19 174 60"/><path d="M92 13Q98 85 174 60Z" fill="#254742"/><circle cx="153" cy="19" r="3" fill="#254742"/></g><path d="M0 113Q133 75 318 137H0M720 102L500 137H720" fill="#233f3d"/></svg>
+<div id=page></div><footer><button id=prev>←</button><select id=jump aria-label="Go to section"></select><button id=next>→</button></footer></article>
+</main><dialog id=panel aria-labelledby=colourTitle><div class="row cap"><h2 id=colourTitle>Colour rules</h2><button id=dismiss class=dialog-close aria-label="Cancel changes">×</button></div><div id=inside><div class=row><label class=row><small id=status>On</small><input type=checkbox id=enabled checked aria-label="Enable colours"></label>
+<nav style="flex:1;margin:0"><button>Letters</button><button>Words</button><button>Sentences</button></nav></div>
+<select id=presets aria-label="Load preset"><option value="">Load a preset…</option><option>Vowels</option><option>Digits</option><option>Divisible by 3</option><option>Amsterdam · 4 letters</option><option>Spectrum · 13 colours</option><option>Alphabet · 26 colours</option></select>
+<div id=hint></div><div id=rules></div><button id=add>＋ Add rule</button>
+<small id=tip></small><div id=note></div></div><div class="row actions"><button id=cancel>Cancel</button><button class=primary id=apply>Apply</button></div></dialog>
+<dialog id=about aria-labelledby=heading>
+<div class=row><h2 id=heading>Reading in colour</h2><button class=dialog-close aria-label="Close About" onclick="$('about').close()">×</button></div>
+<p>When you see a black letter, does a colour come to mind on its own? In grapheme–colour synaesthesia, certain letters or digits consistently evoke a colour. Two studies explored how much of that experience adults could learn.</p>
+<section><h3>Amsterdam · 2012</h3>
+<p>Colizoli, Murre and Rouw gave people books with four letters printed in colour. The pairings varied by reader. Later, people were slower to name the ink colour when it clashed with a pairing they had read. This suggests that the associations had become partly automatic.</p>
+<p>The Amsterdam preset uses the same letters and colour families. Try changing the pairings to suit you.</p>
+<p style="font:25px Georgia"><span style="color:#b63c32">e</span> &nbsp; <span style="color:#a05412">t</span> &nbsp; <span style="color:#167358">a</span> &nbsp; <span style="color:#265faa">s</span></p>
+<a target=_blank rel=noopener href="https://doi.org/10.1371/journal.pone.0039799">Read the PLOS ONE study ↗</a></section>
+<section><h3>Sussex · 2014</h3>
+<p>Bor and colleagues combined reading with memory and speed exercises over nine weeks. They used 13 letter–colour pairs. Nine of 14 participants reported colour experiences by the end. Three months later, much of that experience had faded, although automatic associations were still measurable.</p>
+<a target=_blank rel=noopener href="https://doi.org/10.1038/srep07089">Read the Scientific Reports study ↗</a></section>
+<section><h3>Try it in Prism</h3><p>Pick a preset, keep the same colours across chapters, then switch them off. Does a colour come to mind before you try to recall it?</p>
+<p>Spectrum uses our own 13 pairings. Alphabet covers A–Z. Prism explores coloured reading alone. Neither study established that it produces lifelong synaesthesia.</p>
+<small>Your book stays in this browser. Prism saves colour and type settings locally when available. The research links open external sites.</small></section></dialog>
+<dialog id=dialog><div class=row><h2>Open a book</h2><button class=dialog-close aria-label="Close Open Book" onclick="$('dialog').close()">×</button></div><p><small>DRM-free EPUB or UTF-8 TXT. Text only. Files stay on this device.</small></p><input id=file type=file accept=".txt,.epub" style="width:100%"><small style="display:block;margin-top:12px"><a href="https://www.gutenberg.org/" target="_blank" rel="noopener noreferrer" style="color:#22574f;text-underline-offset:3px">Browse free ebooks at Project Gutenberg ↗</a></small><textarea id=paste placeholder="Or paste text here…" aria-label="Paste text"></textarea><div id=error role=alert></div><div class=row><button id=sample>Read sample</button><button class=primary id=read>Read pasted text</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id), palette=['#b63c32','#265faa','#167358','#a05412','#783ca0','#a03368','#006679','#695427','#374281','#475563']
+$('science').onclick=e=>{e.preventDefault();$('about').showModal();$('about').scrollTop=0}
+const spectrum='aeioutnsrhldc', inks=[...palette,'#007341','#85472d','#a02477','#245e87','#886116','#583992','#28712d','#9c2837','#62501c','#16586a','#944f70','#4e609e','#6a6327','#843647','#336236','#714d83','#923f10','#096664','#7a2c64','#5b5483','#485c12']
+const full=spectrum+'bfgjkmpqvwxyz'
+const rich=t=>Array.from(t,x=>[x,inks[full.indexOf(x)]])
+const preset=s=>Array.from(s,(x,i)=>[x,palette[i%10]])
+let snapshot=null;let state={size:22,mode:0,on:true,sets:[preset('aeiou'),[['signal',palette[0]],['sky',palette[1]],['silence',palette[2]]],[['',palette[1]],['',palette[2]],['',palette[4]]]]}
+try{Object.assign(state,JSON.parse(localStorage.prism1||'{}'))}catch{}
+const save=()=>{try{localStorage.prism1=JSON.stringify(state)}catch{$('note').textContent='Settings are temporary in this browser.'}}
+const sample=[['The Quiet Orbit',`At 03:12, the sky over the observatory was clear enough to see the dust between the stars. Ana had been listening to the same patch of silence for nearly six years when the signal arrived.
+
+It came in groups of three. A sharp note, a softer one, then a long descending whistle that made her think of the old kettle in her grandmother’s kitchen.
+
+She took the headphones off. Somewhere down the mountain a dog barked twice. She put them back on and the signal was still there.
+
+On the back of an electricity bill she wrote the intervals in seconds. 12, 24, 48, 96. She looked at the clock and waited for 192.
+
+The silence lasted exactly as long as she expected. What came next was her own voice.`],['The Reply',`“Did you leave the kitchen light on?”
+
+Ana recognised the question. She had asked it that morning, standing in the doorway with her hands full of shopping bags. Her father had laughed.
+
+She turned the dish five degrees east. The voice disappeared. Five degrees west and she heard the unmistakable jingle of keys falling on a tiled floor.
+
+For the first time in six years, Ana pointed the telescope at the valley below.`]]
+let book=sample,pos=0,name='',sentence=new Intl.Segmenter('en',{granularity:'sentence'})
+const fold=x=>x.normalize().toLowerCase(), set=()=>state.sets[state.mode]
+function paint(){if(snapshot)return
+let page=$('page'),i=0,m=new Map(set().filter(a=>a[0].trim()).map(([k,c])=>[fold(k.trim()),c]))
+page.replaceChildren();page.style.fontSize=state.size+'px'
+for(let para of book[pos][1].split(/\n\s*\n/)){
+let p=document.createElement('p'),buf=''
+function put(t,c){if(!c){buf+=t;return}if(buf){p.append(buf);buf=''}let s=document.createElement('span');s.style.color=c;s.textContent=t;p.append(s)}
+if(!state.on)buf=para
+else if(state.mode===2){for(let {segment} of sentence.segment(para)){let a=set();put(segment,a.length?a[i++%a.length][1]:null)}}
+else if(state.mode===3){for(let t of para.match(/\d+|\D+/g)||[])put(t,/^\d/.test(t)?set()[Array.from(t).reduce((r,d)=>(r+Number(d))%3,0)]?.[1]:null)}
+else for(let t of state.mode?para.match(/[\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+/gu)||[]:para.normalize())put(t,m.get(fold(t)))
+p.append(buf);page.append(p)}
+save();progress()}
+function controls(){
+let mode=state.mode
+$('enabled').checked=state.on;$('status').textContent=state.on?'On':'Off'
+document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('active',mode===i);b.onclick=()=>{state.mode=i;controls()}})
+$('hint').textContent=['Match letters or digits, ignoring case.','Match whole words, ignoring case.','Sentences cycle through these colours in order, restarting each section.','Whole numbers by remainder after division by 3.'][mode]
+$('rules').replaceChildren()
+$('rules').classList.toggle('dense',mode===0&&set().length>8)
+set().forEach(([k,c],j)=>{
+let row=document.createElement('div');row.className='row'
+let col=document.createElement('input');col.type='color';col.value=c;col.ariaLabel='Colour for '+(k||j+1);col.oninput=()=>{set()[j][1]=col.value;paint()};row.append(col)
+if(mode<2){let inp=document.createElement('input');inp.type='text';inp.placeholder=mode?'Word':'Letter';inp.ariaLabel=inp.placeholder+' '+(j+1);inp.value=k;inp.oninput=()=>{if(!mode)inp.value=Array.from(inp.value.normalize())[0]||'';set()[j][0]=inp.value;paint()};row.append(inp)}
+else{let l=document.createElement('span');l.style.flex=1;l.textContent=mode===2?'Sentence '+(j+1):['Divisible by 3','Remainder 1','Remainder 2'][j];row.append(l)}
+if(mode!==3){let del=document.createElement('button');del.textContent='×';del.ariaLabel='Remove rule '+(j+1);del.onclick=()=>{set().splice(j,1);controls()};row.append(del)}
+$('rules').append(row)})
+$('add').hidden=mode===3;$('tip').textContent='Tap a colour to edit it. Apply saves your changes.';paint()}
+$('enabled').onchange=e=>{state.on=e.target.checked;controls()}
+$('add').onclick=()=>{set().push(['',palette[set().length%10]]);controls();$('rules').lastChild.querySelector('input[type=text]')?.focus();$('add').scrollIntoView({block:'nearest'})}
+$('presets').onchange=e=>{let n=e.target.selectedIndex;if(!n)return;e.target.selectedIndex=0;if(n===3){state.mode=3;state.sets[3]??=[['','#666666'],['',palette[0]],['',palette[1]]]}else{state.mode=0;state.sets[0]=n===4?Array.from('etas',(x,i)=>[x,palette[[0,3,2,1][i]]]):n>=5?rich(n===5?spectrum:'abcdefghijklmnopqrstuvwxyz'):preset(['','aeiou','0123456789'][n])}state.on=true;controls()}
+const panel=$('panel')
+$('mobile').onclick=()=>{snapshot=state;state=structuredClone(state);controls();panel.showModal();$('inside').scrollTop=0}
+function discard(){if(snapshot)state=snapshot;snapshot=null;panel.close()}
+$('dismiss').onclick=$('cancel').onclick=discard
+panel.oncancel=e=>{e.preventDefault();discard()}
+$('apply').onclick=()=>{snapshot=null;panel.close();paint()}
+$('sm').onclick=()=>{state.size=Math.max(14,state.size-2);paint()};$('lg').onclick=()=>{state.size=Math.min(40,state.size+2);paint()}
+function progress(){$('line').style.width=100*(pos+Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))/book.length+'%'}
+onscroll=progress
+function show(n){pos=n;$('art').style.display=book===sample&&!pos?'block':'none';$('title').textContent=book[n][0];$('kicker').textContent=(book===sample?'Original short story':name)+'  ·  '+(n+1)+' / '+book.length;$('prev').disabled=!n;$('next').disabled=n===book.length-1;$('jump').selectedIndex=n;scrollTo(0,0);controls()}
+function load(b,t=''){if(!b.length)throw Error('No readable text found.');book=b;name=t;$('jump').replaceChildren(...b.map(([x],i)=>new Option((i+1)+' · '+x)));$('dialog').close();show(0)}
+$('jump').onchange=e=>show(e.target.selectedIndex);$('prev').onclick=()=>show(pos-1);$('next').onclick=()=>show(pos+1)
+$('open').onclick=()=>{$('error').textContent='';$('dialog').showModal()};$('sample').onclick=()=>load(sample)
+function split(t,title){let a=[];t=t.replaceAll('\r','').trim();while(t){let n=t.length;if(n>9000){n=t.lastIndexOf('\n\n',9000);if(n<3000)n=t.lastIndexOf(' ',9000);if(n<1)n=9000}a.push([title+(a.length?' · '+(a.length+1):''),t.slice(0,n)]);t=t.slice(n).trimStart()}return a}
+$('read').onclick=()=>{try{load(split($('paste').value,'Pasted text'),'Personal reading')}catch{$('error').textContent='Paste some text first.'}}
+load(sample)
+</script>
+<script>
+async function epub(f){
+let bytes=await f.arrayBuffer(),v=new DataView(bytes),u=i=>v.getUint16(i,true),d=i=>v.getUint32(i,true),dec=new TextDecoder(),files=new Map(),end=bytes.byteLength-22,budget=40000000
+while(end>=0&&d(end)!==0x06054b50)end--
+if(end<0)throw Error()
+let at=d(end+16)
+for(let i=0;i<u(end+10);i++){
+if(d(at)!==0x02014b50)throw Error()
+let n=u(at+28);files.set(dec.decode(bytes.slice(at+46,at+46+n)),[d(at+42),d(at+20),u(at+10)]);at+=46+n+u(at+30)+u(at+32)}
+async function xml(path){
+let [a,size,method]=files.get(path),start=a+30+u(a+26)+u(a+28)
+let stream=new Blob([bytes.slice(start,start+size)]).stream()
+if(method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))
+else if(method)throw Error()
+let reader=stream.getReader(),out='',decoder=new TextDecoder()
+while(true){let {done,value}=await reader.read();if(done)break;if((budget-=value.length)<0){reader.cancel();throw Error()}out+=decoder.decode(value,{stream:true})}
+return new DOMParser().parseFromString((out+decoder.decode()).replaceAll('&nbsp;','&#160;'),'application/xml')}
+let path=(await xml('META-INF/container.xml')).querySelector('rootfile').getAttribute('full-path'),pkg=await xml(path),items=new Map([...pkg.querySelectorAll('manifest item')].map(e=>[e.id,e.getAttribute('href')])),b=[]
+for(let ref of pkg.querySelectorAll('spine itemref')){
+let href=items.get(ref.getAttribute('idref'));if(!href)continue
+let file=decodeURIComponent(new URL(href,'https://reader.invalid/'+path).pathname.slice(1))
+if(!files.has(file))continue
+let doc=await xml(file),body=doc.querySelector('body');if(!body)continue
+body.querySelectorAll('style,script').forEach(e=>e.remove())
+let title=body.querySelector('h1,h2,h3')?.textContent.trim()||doc.querySelector('title')?.textContent.trim()||'Section '+(b.length+1)
+if(body.firstElementChild?.matches('h1,h2,h3'))body.firstElementChild.remove()
+body.querySelectorAll('p,div,li,br,h1,h2,h3,h4,tr,section').forEach(e=>e.append('\n\n'))
+b.push(...split(body.textContent.replace(/[ \t]+/g,' ').replace(/\n\s*\n/g,'\n\n'),title))}
+return [b,pkg.querySelector('metadata title')?.textContent||f.name]}
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';$('error').textContent='Opening…'
+try{if(f.size>150000000)throw Error();if(/\.epub$/i.test(f.name))load(...await epub(f));else if(/\.txt$/i.test(f.name))load(split(await f.text(),f.name),'Text file');else throw Error()}
+catch{$('error').textContent='Couldn’t read this file. Try a smaller DRM-free EPUB or UTF-8 TXT in a recent browser.'}}
+</script></html>
